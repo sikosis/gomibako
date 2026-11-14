@@ -30,17 +30,25 @@ Install the executable for the current Haiku installation with:
 make install
 ```
 
+### Destinations
+
 The default destination is `/boot/home/config/non-packaged/apps`. Override it
 when staging a package or using another application directory, for example
 `make install INSTALL_DIR=/path/to/apps`.
+
+### Icons
 
 The executable contains branded 16 px and 32 px Tracker icons generated from
 `resources/icon.png`. Maintainers with Python 3 and FFmpeg can regenerate them
 with `make icons`.
 
+### Deskbar App
+
 Run `./gomibako` to add the prototype to Deskbar. Right-click its icon to open
 the Trash, empty or restore its contents, open the About window, or quit
 gomibako. Files dropped on the icon are moved to the Trash.
+
+## Settings
 
 Open **Settings** from the Deskbar menu to schedule automatic emptying on
 startup, once a day, or every one to six hours. Scheduling is off by default.
@@ -50,9 +58,7 @@ skipped before permanently emptying the Trash. Preferences are saved in
 
 ## Scripting
 
-gomibako exposes a standard Haiku scripting suite for `hey`. Commands are
-accepted asynchronously, and Empty Trash and Restore All retain their normal
-confirmation behaviour.
+gomibako supports the Haiku scripting suite `hey`. Below are some examples:
 
 ```sh
 hey gomibako GETSUITES
@@ -70,21 +76,4 @@ hey gomibako SET WarnBeforeEmpty TO true
 hey gomibako SET ShowCount TO true
 ```
 
-The writable properties are `AutoEmptyMode`, `DailyTime`, `IntervalHours`,
-`CatchUp`, `WarnBeforeEmpty`, `ConfirmManualEmpty`, and `ShowCount`.
-`Version`, `TrashCount`, and `LastEmptied` are read-only. Valid automatic modes
-are `off`, `startup`, `daily`, and `interval`.
 
-The source-only checks use standard POSIX shell tools and can run on other
-systems:
-
-```sh
-make validate
-```
-
-## Status
-
-Milestones 1 through 5 provide the Deskbar lifecycle, event-driven counting,
-Trash actions, saved settings, and automatic scheduling. Planned appearance
-settings will offer several functional Deskbar icon themes while keeping the
-woven gomibako artwork as the application identity.
