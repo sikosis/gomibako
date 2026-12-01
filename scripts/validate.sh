@@ -73,6 +73,16 @@ if ! grep -Fqx 'hpkg: $(APP)' Makefile; then
 	exit 1
 fi
 
+if ! awk '
+	/^provides \{$/ && getline && $0 == "\tgomibako = $version" &&
+		getline && $0 == "\tapp:gomibako = $version" &&
+		getline && $0 == "}" { valid = 1 }
+	END { exit !valid }
+' scripts/build-hpkg.sh; then
+	echo "error: HPKG provides entries must be on separate lines" >&2
+	exit 1
+fi
+
 if ! grep -q 'instantiate_deskbar_item' src/TrashReplicant.cpp; then
 	echo "error: Deskbar entry point is missing" >&2
 	exit 1

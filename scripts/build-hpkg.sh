@@ -55,7 +55,10 @@ packager "Sikosis"
 copyrights { "©2026 Sikosis + Codex AI" }
 licenses { "MIT" }
 urls { "https://github.com/sikosis/gomibako" }
-provides { gomibako = $version; app:gomibako = $version }
+provides {
+	gomibako = $version
+	app:gomibako = $version
+}
 requires { haiku }
 EOF
 
