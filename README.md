@@ -5,7 +5,7 @@
 <h1 align="center">gomibako</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.25-f5a623" alt="Version v0.25">
+  <img src="https://img.shields.io/badge/version-v0.26-f5a623" alt="Version v0.26">
   <img src="https://img.shields.io/badge/platform-Haiku-ffcc00" alt="Platform: Haiku">
   <img src="https://img.shields.io/badge/C%2B%2B-17-00599c" alt="C++17">
   <img src="https://img.shields.io/badge/Deskbar-00599c" alt="Deskbar">
@@ -33,8 +33,14 @@ make install
 ### Destinations
 
 The default destination is `/boot/home/config/non-packaged/apps`. Override it
-when staging a package or using another application directory, for example
+when using another application directory, for example
 `make install INSTALL_DIR=/path/to/apps`.
+
+### HPKG
+
+Run `make hpkg` on x86_64 Haiku to build a standalone package in `build/`
+(for example, `build/gomibako-0.26-1-x86_64.hpkg`). Open the package on Haiku
+to install it, then launch gomibako from the Deskbar Applications menu.
 
 ### Icons
 
@@ -76,4 +82,6 @@ hey gomibako SET WarnBeforeEmpty TO true
 hey gomibako SET ShowCount TO true
 ```
 
+## Licence
 
+gomibako is distributed under the [MIT License](LICENSE).

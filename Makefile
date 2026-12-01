@@ -22,7 +22,7 @@ CXX ?= g++
 CXXFLAGS := -std=c++17 -Wall -Wextra -Werror -O2 -Isrc
 LDFLAGS := -lbe -ltranslation
 
-.PHONY: all clean icons install validate
+.PHONY: all clean icons install hpkg validate
 
 all: $(APP)
 
@@ -47,6 +47,9 @@ install: $(APP)
 	mkdir -p "$(INSTALL_DIR)"
 	cp $(APP) "$(INSTALL_DIR)/$(APP)"
 	mimeset -f "$(INSTALL_DIR)/$(APP)"
+
+hpkg: $(APP)
+	sh scripts/build-hpkg.sh "$(APP)" "$(BUILD_DIR)"
 
 validate:
 	./scripts/validate.sh

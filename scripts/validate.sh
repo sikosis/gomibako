@@ -6,12 +6,14 @@ project_directory=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$project_directory"
 
 required_files="
+LICENSE
 Makefile
 resources/gomibako.rdef
 resources/icon.png
 resources/icon-32.icon
 resources/icon-16.icon
 scripts/generate_legacy_icons.py
+scripts/build-hpkg.sh
 src/AboutWindow.cpp
 src/AboutWindow.h
 src/AutoEmptyWarningWindow.cpp
@@ -44,24 +46,30 @@ if [ "$signature_count" -ne 2 ]; then
 	exit 1
 fi
 
-if ! grep -Eq 'short_info = "gomibako v0\.25"' resources/gomibako.rdef; then
-	echo "error: resource version is not v0.25" >&2
+if ! grep -Eq 'short_info = "gomibako v0\.26"' resources/gomibako.rdef; then
+	echo "error: resource version is not v0.26" >&2
 	exit 1
 fi
 
-if ! grep -Eq 'minor = 5,' resources/gomibako.rdef; then
-	echo "error: resource patch component is not 5" >&2
+if ! grep -Eq 'minor = 6,' resources/gomibako.rdef; then
+	echo "error: resource patch component is not 6" >&2
 	exit 1
 fi
 
-if ! grep -Eq 'version-v0\.25' README.md; then
-	echo "error: README version badge is not v0.25" >&2
+if ! grep -Eq 'version-v0\.26' README.md; then
+	echo "error: README version badge is not v0.26" >&2
 	exit 1
 fi
 
 if ! grep -Eq '^INSTALL_DIR \?= /boot/home/config/non-packaged/apps$' Makefile \
 	|| ! grep -Eq '^install: \$\(APP\)$' Makefile; then
 	echo "error: Haiku application install target is missing" >&2
+	exit 1
+fi
+
+sh -n scripts/build-hpkg.sh
+if ! grep -Fqx 'hpkg: $(APP)' Makefile; then
+	echo "error: HPKG target must build the application first" >&2
 	exit 1
 fi
 

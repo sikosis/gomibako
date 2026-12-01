@@ -43,7 +43,7 @@ private:
 };
 
 static BString AppVersion() {
-	BString version("Version v0.25");
+	BString version("Version v0.26");
 	app_info appInfo;
 	if (be_app->GetAppInfo(&appInfo) != B_OK)
 		return version;
@@ -95,7 +95,7 @@ static BView* CreateCreditsView() {
 		.SetInsets(12.0f)
 		.Add(Heading("project heading", "Project"))
 		.Add(new BStringView("copyright",
-			"Copyright 2026 The gomibako contributors"))
+			"©2026 Sikosis + Codex AI"))
 		.AddStrut(8.0f)
 		.Add(Heading("current heading", "Current Contributor"))
 		.Add(new BStringView("current contributor", "Sikosis"))
